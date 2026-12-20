@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects for Maxwell</title>
+  <meta name="description" content="The web apps Eli built for Maxwell: farming, weather and health data for Nigeria, each with a link to the live version.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b6b45'/%3E%3Cpath d='M9 23V9l7 8 7-8v14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap">
+
+  <style>
+    :root {
+      --bg: #f5f8f4;
+      --card: #ffffff;
+      --text: #17211b;
+      --muted: #55635a;
+      --border: #dce5dd;
+      --accent: #1b6b45;
+      --shadow: 0 1px 2px rgb(23 50 35 / 0.05);
+      --shadow-hover: 0 14px 30px -12px rgb(23 50 35 / 0.22);
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101613;
+        --card: #18201c;
+        --text: #e9f0eb;
+        --muted: #a3b1a8;
+        --border: #2b3731;
+        --accent: #7fd3a4;
+        --shadow: none;
+        --shadow-hover: 0 14px 30px -12px rgb(0 0 0 / 0.6);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    header, main, footer {
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    header { padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--display);
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .intro {
+      max-width: 36rem;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.125rem;
+      text-wrap: pretty;
+    }
+
+    main { flex: 1; }
+
+    /* 1 column on phones, 2 on tablets, 3 on desktop */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 62rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .tag { color: var(--muted); font-size: 0.875rem; }
+
+    .card p {
+      flex: 1;
+      margin: 0.85rem 0 1.75rem;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .card a {
+      align-self: flex-start;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Stretches the link over the card, so clicking anywhere opens the app */
+    .card a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    .card a svg {
+      width: 0.7em;
+      height: 0.7em;
+      margin-left: 0.4em;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+    .card:hover a { text-decoration: underline; text-underline-offset: 0.25em; }
+    .card:hover a svg { transform: translate(2px, -2px); }
+
+    .card a:focus-visible { outline: none; }
+    .card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    footer {
+      padding-block: clamp(3rem, 7vw, 5rem) 2.5rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card a svg { transition: none; }
+      .card:hover, .card:hover a svg { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Projects for Maxwell</h1>
+    <p class="intro">Here are the apps I built for you. Click any card to open the live version.</p>
+  </header>
+
+  <main>
+    <ul class="grid" id="projects" role="list" aria-label="Projects"></ul>
+    <noscript><p>Please turn on JavaScript to see the list of projects.</p></noscript>
+  </main>
+
+  <footer>
+    <p>Eli, <span id="year">2026</span></p>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------------
+    // PROJECTS: add a new app by adding one { ... } entry to this list.
+    // ---------------------------------------------------------------
+    const projects = [
+      {
+        name: "FarmLink",
+        url: "https://maxmarket-ten.vercel.app/#marketplace",
+        summary: "A crop marketplace for Nigeria, connecting farmers with buyers.",
+        tag: "Marketplace",
+      },
+      {
+        name: "Farmstock",
+        url: "https://maxwellfarm.vercel.app/#dashboard",
+        summary: "Tracks greenhouse produce, farm supplies, sales, and stock levels in one dashboard.",
+        tag: "Inventory",
+      },
+      {
+        name: "NaijaSky",
+        url: "https://maxwell-weather.vercel.app/#overview",
+        summary: "Weather for anywhere in Nigeria: hourly and 14-day forecasts, maps, and reports for towns, villages, or exact coordinates.",
+        tag: "Weather",
+      },
+      {
+        name: "MedAtlas",
+        url: "https://maxwellmed.vercel.app/",
+        summary: "Explore Nigeria's health and population statistics across all 36 states and the FCT (2015–2022) with interactive maps and tables.",
+        tag: "Health data",
+      },
+      {
+        name: "Farmwise",
+        url: "https://maxagtech.vercel.app/",
+        summary: "Farm management for Nigerian farms: plan crop tasks, track field costs, sales, and harvests, and check local weather. Works offline, with data saved in the browser.",
+        tag: "Farm management",
+      },
+      // {
+      //   name: "App name",
+      //   url: "https://your-app.vercel.app/",
+      //   summary: "One or two sentences about what the app does.",
+      //   tag: "Category",
+      // },
+      // {
+      //   name: "App name",
+      //   url: "https://your-app.vercel.app/",
+      //   summary: "One or two sentences about what the app does.",
+      //   tag: "Category",
+      // },
+    ];
+
+    const arrow =
+      '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg>';
+
+    function el(tagName, className, text) {
+      const node = document.createElement(tagName);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function createCard({ name, url, summary, tag }) {
+      const card = el("li", "card");
+
+      const top = el("div", "card-top");
+      top.append(el("h2", "", name));
+      if (tag) top.append(el("span", "tag", tag));
+
+      const link = el("a", "", `Open ${name}`);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(el("span", "visually-hidden", " (opens in a new tab)"));
+      link.insertAdjacentHTML("beforeend", arrow);
+
+      card.append(top, el("p", "", summary), link);
+      return card;
+    }
+
+    document.getElementById("projects").append(...projects.map(createCard));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
